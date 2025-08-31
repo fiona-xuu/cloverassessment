@@ -1,103 +1,220 @@
 import Image from "next/image";
+import RedditPostCard from "./components/RedditPostCard";
+
+// Static data for Reddit posts to prevent hydration issues
+const redditPosts = [
+  {
+    id: 1,
+    subreddit: "r/SaaS",
+    username: "fionaxu",
+    timeAgo: "15 minutes ago",
+    title: "Just a random title",
+    description: "Just some text about Clover Labs and how it'll hit 100M ARR in a few years. and more text if the post is longer!!",
+    score: 999,
+    price: "CAD$5"
+  },
+  {
+    id: 2,
+    subreddit: "r/SaaS",
+    username: "fionaxu",
+    timeAgo: "15 minutes ago",
+    title: "Just a random title",
+    description: "Just some text about Clover Labs and how it'll hit 100M ARR in a few years. and more text if the post is longer!!",
+    score: 999,
+    price: "CAD$5"
+  },
+  {
+    id: 3,
+    subreddit: "r/SaaS",
+    username: "fionaxu",
+    timeAgo: "15 minutes ago",
+    title: "Just a random title",
+    description: "Just some text about Clover Labs and how it'll hit 100M ARR in a few years. and more text if the post is longer!!",
+    score: 999,
+    price: "CAD$5"
+  },
+  {
+    id: 4,
+    subreddit: "r/SaaS",
+    username: "fionaxu",
+    timeAgo: "15 minutes ago",
+    title: "Just a random title",
+    description: "Just some text about Clover Labs and how it'll hit 100M ARR in a few years. and more text if the post is longer!!",
+    score: 999,
+    price: "CAD$5"
+  },
+  {
+    id: 5,
+    subreddit: "r/SaaS",
+    username: "fionaxu",
+    timeAgo: "15 minutes ago",
+    title: "Just a random title",
+    description: "Just some text about Clover Labs and how it'll hit 100M ARR in a few years. and more text if the post is longer!!",
+    score: 999,
+    price: "CAD$5"
+  },
+  {
+    id: 6,
+    subreddit: "r/SaaS",
+    username: "fionaxu",
+    timeAgo: "15 minutes ago",
+    title: "Just a random title",
+    description: "Just some text about Clover Labs and how it'll hit 100M ARR in a few years. and more text if the post is longer!!",
+    score: 999,
+    price: "CAD$5"
+  },
+  {
+    id: 7,
+    subreddit: "r/SaaS",
+    username: "fionaxu",
+    timeAgo: "15 minutes ago",
+    title: "Just a random title",
+    description: "Just some text about Clover Labs and how it'll hit 100M ARR in a few years. and more text if the post is longer!!",
+    score: 999,
+    price: "CAD$5"
+  },
+  {
+    id: 8,
+    subreddit: "r/SaaS",
+    username: "fionaxu",
+    timeAgo: "15 minutes ago",
+    title: "Just a random title",
+    description: "Just some text about Clover Labs and how it'll hit 100M ARR in a few years. and more text if the post is longer!!",
+    score: 999,
+    price: "CAD$5"
+  },
+  {
+    id: 9,
+    subreddit: "r/SaaS",
+    username: "fionaxu",
+    timeAgo: "15 minutes ago",
+    title: "Just a random title",
+    description: "Just some text about Clover Labs and how it'll hit 100M ARR in a few years. and more text if the post is longer!!",
+    score: 999,
+    price: "CAD$5"
+  }
+];
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="min-h-screen bg-white flex">
+      {/* Sidebar */}
+      <aside className="w-64 bg-secondary p-md shadow-md">
+        <div className="flex flex-col h-full">
+          {/* Sidebar Header */}
+          <div className="mb-lg">
+            <h2 className="text-xl font-semibold text-foreground">Navigation</h2>
+          </div>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+          {/* Sidebar Navigation */}
+          <nav className="flex-1">
+            <ul className="space-y-sm">
+              <li>
+                <a href="#" className="block p-sm rounded-md hover:bg-primary transition-colors text-foreground">
+                  Dashboard
+                </a>
+              </li>
+              <li>
+                <a href="#" className="block p-sm rounded-md hover:bg-primary transition-colors text-foreground">
+                  Projects
+                </a>
+              </li>
+              <li>
+                <a href="#" className="block p-sm rounded-md hover:bg-primary transition-colors text-foreground">
+                  Tasks
+                </a>
+              </li>
+              <li>
+                <a href="#" className="block p-sm rounded-md hover:bg-primary transition-colors text-foreground">
+                  Settings
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          {/* Sidebar Footer */}
+          <div className="pt-md border-t border-gray-200">
+            <p className="text-sm text-gray-600">© 2024 Your App</p>
+          </div>
+        </div>
+      </aside>
+
+      {/* Main Content */}
+      <main className="flex-1 bg-secondary py-7 pr-7 h-screen">
+        {/* Main Header */}
+        <div className="flex flex-col bg-primary rounded-lg shadow-sm h-full overflow-y-auto scrollbar-hide">
+
+          <header className="bg-white px-[46px] pt-[47px] pb-0  border-gray-200 rounded-t-lg gap-4">
+            <div className="max-w-6xl mx-auto gap-2">
+              <h1 className="text-xl font-[400] text-foreground mb-3">Marketplace</h1>
+              <p className="text-3xl font-[500] text-foreground mb-2 mt-4">👋🏻 Good morning, Fiona</p>
+              <p className="text-gray-600 font-[400]">Find companies looking to publish posts and comments on reddit</p>
+            </div>
+          </header>
+
+
+          {/* Main Content Area */}
+          <div className="p-lg rounded-b-lg">
+            <div className="max-w-6xl mx-auto">
+              {/* Topic Tabs */}
+              <div className="bg-white px-[46px] ">
+                <div className="max-w-6xl mx-auto">
+                  <div className="flex items-center space-x-md overflow-x-auto mb-5 gap-[60px] justify-center">
+                    <button className="btn-special whitespace-nowrap">
+                      Featured
+                    </button>
+                    <button className="px-md py-sm text-gray-600 hover:text-foreground whitespace-nowrap">
+                      Topic 1
+                    </button>
+                    <button className="px-md py-sm text-gray-600 hover:text-foreground whitespace-nowrap">
+                      Topic 2
+                    </button>
+                    <button className="px-md py-sm text-gray-600 hover:text-foreground whitespace-nowrap">
+                      Topic 3
+                    </button>
+                    <button className="px-md py-sm text-gray-600 hover:text-foreground whitespace-nowrap">
+                      Topic 4
+                    </button>
+                    <button className="px-md py-sm text-gray-600 hover:text-foreground whitespace-nowrap">
+                      Topic 5
+                    </button>
+                    <button className="px-md py-sm text-gray-600 hover:text-foreground whitespace-nowrap">
+                      Topic 6
+                    </button>
+                    <button className="px-md py-sm text-gray-600 hover:text-foreground whitespace-nowrap">
+                      Topic 7
+                    </button>
+                    <div className="flex space-x-xs ml-sm">
+                      <button className="p-xs text-gray-400 hover:text-foreground">
+                        &lt;
+                      </button>
+                      <button className="p-xs text-gray-400 hover:text-foreground">
+                        &gt;
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              {/* Grid of Reddit Post Cards */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {redditPosts.map((post) => (
+                  <RedditPostCard
+                    key={post.id}
+                    id={post.id}
+                    subreddit={post.subreddit}
+                    username={post.username}
+                    timeAgo={post.timeAgo}
+                    title={post.title}
+                    description={post.description}
+                    score={post.score}
+                    price={post.price}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
     </div>
   );
 }
